@@ -1,0 +1,7 @@
+**
+!Containerfile
+!cameras.py
+!clips.py
+!nvr_ops.py
+!web/
+!web/**

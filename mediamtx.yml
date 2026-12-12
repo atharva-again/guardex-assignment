@@ -1,0 +1,32 @@
+logLevel: warn
+rtspTransports: [tcp]
+rtmp: no
+hls: no
+srt: no
+moq: no
+metrics: yes
+playback: yes
+playbackAddress: 127.0.0.1:9996
+webrtcIPsFromInterfaces: no
+webrtcAdditionalHosts: [127.0.0.1]
+authInternalUsers:
+  - user: any
+    ips: [127.0.0.1, "::1"]
+    permissions:
+      - action: publish
+      - action: playback
+  - user: any
+    permissions:
+      - action: read
+      - action: metrics
+pathDefaults:
+  record: yes
+  recordFormat: fmp4
+  recordPath: /recordings/%path/%Y-%m-%d_%H-%M-%S-%f_%z
+  recordPartDuration: 1s
+  recordSegmentDuration: 30s
+  recordDeleteAfter: 30m
+paths:
+  '~^cam-(02|04|06|08|10|12|14|16)$':
+    record: no
+  all_others:

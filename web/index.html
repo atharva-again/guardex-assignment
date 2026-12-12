@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guardex Mini NVR · Live wall</title>
+  <link rel="stylesheet" href="wall.css">
+  <script defer src="ops.js"></script>
+  <script defer src="wall.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Live camera wall</h1>
+    <div class="summary">
+      <span id="health" role="status">Connecting…</span>
+      <time id="clock" title="Browser UTC clock"></time>
+    </div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <div class="controls">
+        <label>Find camera <input id="find" type="search" placeholder="Name or ID" autocomplete="off"></label>
+        <label>Show
+          <select id="status-filter"><option value="">All cameras</option><option value="live">Live</option><option value="retrying">Offline</option></select>
+        </label>
+        <label>Transport
+          <select id="transport"><option value="auto">Auto</option><option value="webrtc">WebRTC</option><option value="http">HTTP</option></select>
+        </label>
+        <button id="open-archive" type="button">Recordings</button>
+        <span id="matches" hidden></span>
+      </div>
+      <div id="system" class="system" aria-label="Server health">
+        <span id="cpu" title="VM CPU usage">CPU —</span>
+        <span id="ram" title="VM memory usage">RAM —</span>
+        <span id="gpu" title="VM GPU utilization where supported">GPU —</span>
+        <span id="encoder" title="Active FFmpeg publishing encoders">Encoding —</span>
+        <span id="record-state">Archive —</span>
+      </div>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <section id="wall" aria-label="Camera feeds"></section>
+  </main>
+  <dialog id="archive" aria-labelledby="archive-title">
+    <div class="archive-head">
+      <div><h2 id="archive-title">Recordings</h2><p>Rolling archive · last 30 minutes · times shown in UTC</p></div>
+      <form method="dialog"><button aria-label="Close recordings">Close</button></form>
+    </div>
+    <div class="archive-controls">
+      <label>Camera <select id="archive-camera"></select></label>
+      <button id="archive-refresh" type="button">Refresh</button>
+      <label>Available period <select id="archive-span"></select></label>
+      <label>Start time <input id="archive-offset" type="range" min="0" max="0" value="0" step="1"></label>
+      <output id="archive-time"></output>
+      <label>Clip length
+        <select id="archive-length"><option value="10">10 sec</option><option value="30" selected>30 sec</option><option value="60">1 min</option><option value="120">2 min</option><option value="300">5 min</option></select>
+      </label>
+      <button id="archive-play" type="button" disabled>Play clip</button>
+      <a id="archive-download" class="button" hidden>Download MP4</a>
+    </div>
+    <p id="archive-status" role="status"></p>
+    <video id="archive-video" controls muted playsinline preload="none"></video>
+  </dialog>
+</body>
+</html>
